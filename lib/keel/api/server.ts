@@ -11,6 +11,7 @@ import {
 import type {
   AssetListResponse,
   AssetRisk,
+  ExposureResponse,
   Health,
   HistoryResponse,
   KeelError,
@@ -173,6 +174,36 @@ export async function fetchAssets(filters: {
     });
     return {
       data: result.data ?? null,
+      failure: toFailure(result.error),
+      status: result.response.status,
+      provenance: readProvenance(result.response),
+    };
+  } catch (cause) {
+    return transportFailure(cause);
+  }
+}
+
+/**
+ * Every Blend v2 reserve beside Keel's capacity for the same asset. Contract 1.12.0.
+ *
+ * The verdicts, the ratios and their rounding are the engine's. Nothing here or in the
+ * page compares an exposure with a capacity: the contract says a consumer must not
+ * recompute the verdict from any other field, and the shown ratio is a display rounded
+ * up, so a comparison made from it could disagree with the engine at the boundary.
+ */
+export async function fetchExposures(): Promise<Fetched<ExposureResponse>> {
+  try {
+    const client = createKeelClient();
+    const result = await client.GET('/exposures', NO_CACHE);
+    return {
+      // A cast, and the one place it is needed. The schema intersects the common row,
+      // where `exposureUsdc` is required as `string | null`, with the quote and
+      // unmonitored rows' `exposureUsdc?: null`, which makes it a required null.
+      // openapi-fetch's response mapping drops the key from those two rows instead, so
+      // its inferred type and the generated `ExposureResponse` disagree. The engine
+      // sends the key as null on every such row (keel-backend, evidence of 29 November
+      // 2026), which is what the generated type says; the inferred one is the wrong one.
+      data: (result.data ?? null) as ExposureResponse | null,
       failure: toFailure(result.error),
       status: result.response.status,
       provenance: readProvenance(result.response),

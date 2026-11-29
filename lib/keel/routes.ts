@@ -54,3 +54,6 @@ export function dashboardAssetPath(assetId: string): string {
 
 /** Every threshold, as the engine serves it. */
 export const DASHBOARD_METHODOLOGY = `${DASHBOARD_BASE}/methodology`;
+
+/** Blend v2 reserves beside Keel's capacity for the same asset. */
+export const DASHBOARD_EXPOSURES = `${DASHBOARD_BASE}/exposures`;
