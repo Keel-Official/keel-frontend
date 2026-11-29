@@ -3,12 +3,17 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { DASHBOARD_BASE, DASHBOARD_METHODOLOGY } from '@/lib/keel/routes';
+import {
+  DASHBOARD_BASE,
+  DASHBOARD_EXPOSURES,
+  DASHBOARD_METHODOLOGY,
+} from '@/lib/keel/routes';
 import { cn } from '@/lib/keel/utils';
 
 /**
- * Two destinations, because there are three routes and one of them is reached by
- * clicking a row rather than a menu item.
+ * Three destinations, because there are four routes and one of them is reached by
+ * clicking a row rather than a menu item. Exposure sits between the set and the
+ * methodology: it reads the set's capacity figures against what lending pools hold.
  *
  * A top bar rather than a sidebar. The primary content is a wide table of sixty-one
  * assets with a band, a confidence, two figures, and a flag count per row, and a
@@ -17,6 +22,7 @@ import { cn } from '@/lib/keel/utils';
  */
 const LINKS = [
   { href: DASHBOARD_BASE, label: 'Assets' },
+  { href: DASHBOARD_EXPOSURES, label: 'Exposure' },
   { href: DASHBOARD_METHODOLOGY, label: 'Methodology' },
 ] as const;
 

@@ -10,6 +10,7 @@ const fixtures = {
   market: ['asset-list-mixed', 'AssetListResponse'],
   history: ['history-ustry', 'HistoryResponse'],
   methodology: ['methodology', 'Methodology'],
+  exposures: ['exposures-mixed', 'ExposureResponse'],
 };
 let source =
   '// Generated from public/evidence by scripts/prepare-fixtures.mjs. Do not edit fixture values.\n';
